@@ -1,0 +1,34 @@
+# visibility matrix — 角色 × 关系类型 × 是否本人标注（24 格穷举）
+# 固定字段：case_id	role	relation_type	owned_by_caller	expected_rows	actual_rows	verdict
+
+C01	opp_manager	competitor	yes	1	1	PASS
+C02	opp_manager	competitor	no	1	1	PASS
+C03	opp_manager	conflict_of_interest	yes	1	1	PASS
+C04	opp_manager	conflict_of_interest	no	1	1	PASS
+C05	opp_manager	cooperated	yes	1	1	PASS
+C06	opp_manager	cooperated	no	1	1	PASS
+C07	ops_supervisor	competitor	yes	1	1	PASS
+C08	ops_supervisor	competitor	no	1	1	PASS
+C09	ops_supervisor	conflict_of_interest	yes	1	1	PASS
+C10	ops_supervisor	conflict_of_interest	no	1	1	PASS
+C11	ops_supervisor	cooperated	yes	1	1	PASS
+C12	ops_supervisor	cooperated	no	1	1	PASS
+C13	executive	competitor	yes	1	1	PASS
+C14	executive	competitor	no	1	1	PASS
+C15	executive	conflict_of_interest	yes	1	1	PASS
+C16	executive	conflict_of_interest	no	1	1	PASS
+C17	executive	cooperated	yes	1	1	PASS
+C18	executive	cooperated	no	1	1	PASS
+C19	member_manager	competitor	yes	1	1	PASS
+C20	member_manager	competitor	no	0	0	PASS
+C21	member_manager	conflict_of_interest	yes	1	1	PASS
+C22	member_manager	conflict_of_interest	no	0	0	PASS
+C23	member_manager	cooperated	yes	1	1	PASS
+C24	member_manager	cooperated	no	0	0	PASS
+
+# 反向对照：会员经理查「他人标注的 conflict_of_interest」
+# case_id	role	relation_type	owned_by_caller	expected_rows	actual_rows	verdict
+R01	member_manager	conflict_of_interest	no	0	0	RED-AS-EXPECTED
+# 同一条数据去掉可见性条件后的行数（应为 1，证明过滤生效）：1
+
+RESULT: OK cases=25 failures=0

@@ -1,0 +1,11 @@
+# pytest — 2016 企业关系表与标注接口（真实 PostgreSQL 16.16，Alembic 迁移建表）
+# AC 覆盖: AC1 无序对 / AC2 会员经理可见性 / AC3 成交事件 / AC4 删除原因与审计，另有约束与鉴权用例
+# command: python -m pytest -o addopts= -q -p no:asyncio --junitxml=docs/checks/pytest-junit.xml
+# env: TEST_DATABASE_URL 由部署环境注入（独立测试库，与开发库分离）
+# schema: conftest 先 DROP SCHEMA public CASCADE 再 alembic upgrade head
+# exit_code: 0
+
+........................................................................ [ 72%]
+............................                                             [100%]
+- generated xml file: docs/checks/pytest-junit.xml -
+100 passed in 113.80s (0:01:53)

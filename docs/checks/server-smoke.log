@@ -1,0 +1,11 @@
+# server smoke — 真起 ASGI 服务并走 HTTP 探活（PostgreSQL 16.16 已就绪）
+# command: python -m uvicorn app.main:app --host <监听地址> --port <端口>，随后 GET /healthz
+# exit_code: 0
+
+STATUS=200
+BODY={"status":"ok","version":"1.0.0"}
+--- uvicorn stderr ---
+INFO:     Started server process [20276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on <监听地址>:<端口> (Press CTRL+C to quit)
