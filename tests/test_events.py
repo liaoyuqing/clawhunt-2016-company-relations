@@ -14,6 +14,7 @@ from helpers import (
     COMPANY_BETA,
     COMPANY_GAMMA,
     EVENT_PATH,
+    INTERNAL_HEADERS,
     ORG_ID,
     RELATIONS_PATH,
     SITE_ID,
@@ -36,7 +37,7 @@ def event_payload(deal_id="DEAL-2016-0001", company_a=COMPANY_ALPHA, company_b=C
 
 
 def test_event_creates_cooperated_relation(client):
-    response = client.post(EVENT_PATH, json=event_payload(), headers={"X-Internal-Token": "unit-test-internal-token-not-a-secret"})
+    response = client.post(EVENT_PATH, json=event_payload(), headers=INTERNAL_HEADERS)
     assert response.status_code == 201
     body = response.json()
     assert body["created"] is True
@@ -55,8 +56,8 @@ def test_event_creates_cooperated_relation(client):
 
 
 def test_event_is_idempotent_by_deal_id(client, db):
-    first = client.post(EVENT_PATH, json=event_payload(), headers={"X-Internal-Token": "unit-test-internal-token-not-a-secret"})
-    second = client.post(EVENT_PATH, json=event_payload(), headers={"X-Internal-Token": "unit-test-internal-token-not-a-secret"})
+    first = client.post(EVENT_PATH, json=event_payload(), headers=INTERNAL_HEADERS)
+    second = client.post(EVENT_PATH, json=event_payload(), headers=INTERNAL_HEADERS)
     assert first.status_code == 201
     assert second.status_code == 200
     assert second.json()["created"] is False
@@ -192,6 +193,6 @@ def test_event_endpoint_rejects_unknown_field(client):
     response = client.post(
         EVENT_PATH,
         json=payload,
-        headers={"X-Internal-Token": "unit-test-internal-token-not-a-secret"},
+        headers=INTERNAL_HEADERS,
     )
     assert response.status_code == 422

@@ -28,6 +28,9 @@ USER_MM_THREE = uuid.UUID("06060606-0000-4000-8000-000000000106")
 USER_MEMBER_PORTAL = uuid.UUID("07070707-0000-4000-8000-000000000107")
 
 SIGNING_KEY = os.environ.get("APP_AUTH_SIGNING_KEY", "unit-test-signing-key-not-a-secret")
+# 内部服务令牌同样跟随环境变量：部署方注入真实令牌时用例不应因为写死字面量而失败。
+INTERNAL_TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN", "unit-test-internal-token-not-a-secret")
+INTERNAL_HEADERS = {"X-Internal-Token": INTERNAL_TOKEN}
 
 RELATIONS_PATH = "/api/match/relations"
 EVENT_PATH = "/api/internal/events/deal-closed"

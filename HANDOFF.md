@@ -12,7 +12,7 @@
     alembic upgrade head
     pytest -p no:asyncio -q
 
-预期：alembic 末行 `Running upgrade  -> 0001_company_relation, company_relation + audit_log 初始迁移`；pytest 末行 `100 passed`（实测 113.80s，见 docs/checks/pytest.log）。
+预期：alembic 末行 `Running upgrade  -> 0001_company_relation, company_relation + audit_log 初始迁移`；pytest 末行 `100 passed`（实测 127.06s，见 docs/checks/pytest.log）。
 
 注意：测试库必须独立于开发库。tests/conftest.py 会在用例开始时对 public schema 做一次 drop/create（`DROP SCHEMA public CASCADE` + `CREATE SCHEMA public`），指向开发库会清空数据。
 
@@ -50,7 +50,7 @@
 
 | 文件 | 覆盖什么 | 关键数字 |
 | --- | --- | --- |
-| `pytest.log` | 全量用例 | 末行 `100 passed in 113.80s` |
+| `pytest.log` | 全量用例 | 末行 `100 passed in 127.06s` |
 | `pytest-junit.xml` | 逐条用例与耗时 | tests=100 failures=0 errors=0 skipped=0 |
 | `alembic-upgrade.log` | 建表迁移 | `Running upgrade  -> 0001_company_relation` |
 | `relations-seed.log` | 真实库灌数 + 反向查重复核 | `RESULT: OK rows=5`，5 条无序对全 SAME |

@@ -46,7 +46,7 @@
 
 ## 6. 证据与可复现性
 
-仓内 `docs/checks/` 六个文件都是真实执行产物，不是手写样例：`pytest.log` 末行 `100 passed in 113.80s`；`pytest-junit.xml` 逐条耗时（最慢 `test_create_returns_201_with_all_fields` 6.368s）；`relations-seed.log` 对 5 条关系做了正反两向查询并断言同一行 id；`visibility.log` 打印了 25 个格子的 expected/actual；`server-smoke.log` 是真实 uvicorn 进程的启动日志与 `/healthz` 响应。
+仓内 `docs/checks/` 六个文件都是真实执行产物，不是手写样例：`pytest.log` 末行 `100 passed in 127.06s`；`pytest-junit.xml` 逐条耗时（最慢 `test_create_returns_201_with_all_fields` 6.303s）；`relations-seed.log` 对 5 条关系做了正反两向查询并断言同一行 id；`visibility.log` 打印了 25 个格子的 expected/actual；`server-smoke.log` 是真实 uvicorn 进程的启动日志与 `/healthz` 响应。
 
 ## 7. 交给下游时要注意
 
